@@ -42,6 +42,13 @@
     "expires_at": "2027-02-15"
   },
   {
+    "id": "CVE-2026-91094",
+    "scope": "package:dpkg",
+    "impact": "CVE-2026-91094 is a directory-traversal bug when unpacking Debian 3.0 (quilt) source packages via dpkg-source (dpkg-dev / libdpkg-perl) with attacker-controlled symlinks under .pc. Neither dpkg-source nor dpkg-dev is installed in this image; dpkg (1.22.22) is present only as an essential Debian base package, and the runtime runs as unprivileged uid 65534 and never invokes dpkg or unpacks Debian source packages. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
+    "owner": "platform-security",
+    "expires_at": "2027-02-15"
+  },
+  {
     "id": "CVE-2026-105437",
     "scope": "package:git",
     "impact": "git is a real worker dependency, but only through fixed `git init --bare`, `fetch <local bundle>`, `rev-parse`, `cat-file`, `ls-tree` and `diff` templates against a read-only bare repository materialised from an operator-provided case bundle. CVE-2026-105437 (merge size overflow), CVE-2026-111760 (recursive submodule clone) and CVE-2026-114466 (fast-import) require merge, submodule and fast-import entry points the worker never invokes, and no remote transport or network fetch is involved. This waiver is removed once the upstream Debian package carries the fix.",
@@ -161,394 +168,30 @@
     "expires_at": "2027-02-15"
   },
   {
-    "id": "CVE-2026-107364",
+    "id": "CVE-2026-137717",
     "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
+    "impact": "CVE-2026-137717 is a KDC server-side stack exhaustion DoS triggered by many padata elements in an AS-REQ. Neither krb5kdc nor kadmind is installed in this image; libgssapi-krb5-2 (1.21.3-5+deb13u2) is only pulled in transitively by libcurl3t64-gnutls for git. The container has no KDC, keytab, ccache or krb5.conf realm, and every git invocation uses local bare repositories and bundles, so no Kerberos exchange ever occurs. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
     "owner": "platform-security",
     "expires_at": "2027-02-15"
   },
   {
-    "id": "CVE-2026-112315",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112316",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112317",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112318",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112319",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112320",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112321",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112322",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112323",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-118380",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-119079",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71199",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71200",
-    "scope": "package:libgssapi-krb5-2",
-    "impact": "libgssapi-krb5-2 is the GSSAPI shim reached only through libcurl's Negotiate support. The container has no KDC, no keytab and no krb5.conf naming a realm, and every git call uses a local bundle path, so no GSSAPI context is ever established. The fourteen krb5 CVEs are KDC/kadmind request-handling DoS or CAMMAC/authorization-indicator manipulation that only trigger in a client of an attacker-influenced realm. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-107364",
+    "id": "CVE-2026-137717",
     "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
+    "impact": "CVE-2026-137717 is a KDC server-side stack exhaustion DoS triggered by many padata elements in an AS-REQ. Neither krb5kdc nor kadmind is installed in this image; libk5crypto3 (1.21.3-5+deb13u2) provides Kerberos cryptographic primitives pulled in transitively via git and libcurl3t64-gnutls. Nothing in this image initialises a krb5 context or runs a KDC, and all git calls operate strictly on local bundles. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
     "owner": "platform-security",
     "expires_at": "2027-02-15"
   },
   {
-    "id": "CVE-2026-112315",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112316",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112317",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112318",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112319",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112320",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112321",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112322",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112323",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-118380",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-119079",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71199",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71200",
-    "scope": "package:libk5crypto3",
-    "impact": "libk5crypto3 provides the AES/DES/RC4 primitives behind libkrb5 for the krb5 stack. Nothing in this image initialises a krb5 context: there is no keytab, no ccache and no KDC configuration, and the worker never performs a Kerberos exchange. The fourteen CVEs are reached through KDC/kadmind ASN.1 and RPC decoding on the server side, which no process in this image implements. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-107364",
+    "id": "CVE-2026-137717",
     "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
+    "impact": "CVE-2026-137717 is a KDC server-side stack exhaustion DoS triggered by many padata elements in an AS-REQ. Neither krb5kdc nor kadmind is installed in this image; libkrb5-3 (1.21.3-5+deb13u2) is pulled in transitively via git and libcurl3t64-gnutls. The container carries no KDC, keytab, credential cache or realm, and git never contacts a KDC because case repositories come from local bundles. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
     "owner": "platform-security",
     "expires_at": "2027-02-15"
   },
   {
-    "id": "CVE-2026-112315",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112316",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112317",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112318",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112319",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112320",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112321",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112322",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112323",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-118380",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-119079",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71199",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71200",
-    "scope": "package:libkrb5-3",
-    "impact": "libkrb5-3 holds the core Kerberos protocol implementation (ASN.1, preauth, PAC and keytab handling). It is linked but never initialised here: the container carries no keytab, no credential cache and no realm, and git never contacts a KDC because case repositories are read from local bundles. The fourteen CVEs are unauthenticated KDC/kadmind DoS and auth-indicator tampering that require the peer to be a KDC. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-107364",
+    "id": "CVE-2026-137717",
     "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112315",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112316",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112317",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112318",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112319",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112320",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112321",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112322",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-112323",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-118380",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-119079",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71199",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-71200",
-    "scope": "package:libkrb5support0",
-    "impact": "libkrb5support0 is the small support library (error tables, plugin loader, threading helpers) shared by the krb5 stack and is only loaded when libkrb5 initialises, which never happens in this image (no KDC, keytab, ccache or realm; local git bundles only). The fourteen CVEs live in KDC/kadmind request handling and are not reachable from the support-only code path. This waiver is removed once the upstream Debian package carries the fix.",
+    "impact": "CVE-2026-137717 is a KDC server-side stack exhaustion DoS triggered by many padata elements in an AS-REQ. Neither krb5kdc nor kadmind is installed in this image; libkrb5support0 (1.21.3-5+deb13u2) is the shared support library for libkrb5 pulled in transitively via git and libcurl3t64-gnutls. No krb5 context or KDC ever runs in this image. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
     "owner": "platform-security",
     "expires_at": "2027-02-15"
   },
@@ -668,6 +311,27 @@
     "id": "CVE-2026-119379",
     "scope": "package:libsqlite3-0",
     "impact": "libsqlite3-0 backs Python's sqlite3 module, but the production journal is PostgreSQL and the control plane never opens a SQLite database. The three CVEs need an attacker-populated FTS5 table with negative rowids and a prefix MATCH query (CVE-2026-119373/119374) or an attacker-crafted session changeset applied via the sessions extension (CVE-2026-119379); the worker builds and applies none of these. This waiver is removed once the upstream Debian package carries the fix.",
+    "owner": "platform-security",
+    "expires_at": "2027-02-15"
+  },
+  {
+    "id": "CVE-2026-119586",
+    "scope": "package:libsqlite3-0",
+    "impact": "CVE-2026-119586 is a command injection vulnerability in the sqlite3 command-line shell's .recover command when piping output back into sqlite3. The sqlite3 CLI binary is not installed in this image (libsqlite3-0 3.46.1-7+deb13u2 ships only libsqlite3.so.0), and DataCon uses PostgreSQL for its journal and never opens SQLite databases. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
+    "owner": "platform-security",
+    "expires_at": "2027-02-15"
+  },
+  {
+    "id": "CVE-2026-154739",
+    "scope": "package:libsqlite3-0",
+    "impact": "CVE-2026-154739 is a heap buffer overflow in SQLite FTS5 fts5ExprNearIsMatch() requiring SQL NEAR queries on a pgsz=65536 FTS5 table. libsqlite3-0 (3.46.1-7+deb13u2) is present only as a dependency of Python's stdlib _sqlite3 module and liblastlog2-2; DataCon's production journal is PostgreSQL, src/datacon never imports sqlite3 or opens a SQLite database, and the uid 65534 worker never touches FTS5 tables. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
+    "owner": "platform-security",
+    "expires_at": "2027-02-15"
+  },
+  {
+    "id": "CVE-2026-154740",
+    "scope": "package:libsqlite3-0",
+    "impact": "CVE-2026-154740 is a heap buffer overflow in SQLite FTS5 fts5MergePrefixLists() triggered by prefix MATCH queries over crafted FTS5 indexes. libsqlite3-0 (3.46.1-7+deb13u2) is present only as a dependency of Python's stdlib _sqlite3 module and liblastlog2-2; DataCon's production journal is PostgreSQL, src/datacon never imports sqlite3 or opens a SQLite database, and the uid 65534 worker never touches FTS5 tables. Debian 13 has no fixed package yet; this waiver is removed once trixie-security ships one.",
     "owner": "platform-security",
     "expires_at": "2027-02-15"
   },
@@ -836,48 +500,6 @@
     "id": "CVE-2026-78410",
     "scope": "package:util-linux",
     "impact": "util-linux ships nsenter, dmesg, lsblk/findmnt and the mount.* helpers. CVE-2026-78408 is reached only through `nsenter --join-cgroup`, CVE-2026-76642 through a privileged external mount helper's post-hook, and CVE-2026-78409/78410 through X-mount.subdir and restricted bind mounting; every trigger needs CAP_SYS_ADMIN and a privileged mount or namespace syscall the worker never issues (uid 65534, cap-drop ALL, no --privileged, no host PID/namespace). This waiver is removed once the upstream Debian package carries the fix.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-124709",
-    "scope": "package:libssl3t64",
-    "impact": "CVE-2026-124709 is a memory leak in openssl's QUIC stream handling that a peer triggers by sending crafted QUIC streams. In this image the only consumer of libssl3t64 is Python's TLS client stack for outbound HTTPS; neither the control plane nor the worker terminates or opens QUIC connections, so the trigger path is unreachable here. No Debian 13 package carries a fix yet: the pinned base digest ships 3.5.7-1~deb13u3 and even the newest trixie/main build, 3.5.9-1~deb13u1, is still reported affected. This waiver is removed once Debian publishes a fixed openssl, and the base digest is refreshed at that point.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-124709",
-    "scope": "package:openssl",
-    "impact": "CVE-2026-124709 is a memory leak in openssl's QUIC stream handling. The openssl CLI is installed by the base image but nothing in this repository invokes it, and the image never speaks QUIC, so the CLI cannot be driven into the vulnerable code path. No Debian 13 package carries a fix yet (3.5.7-1~deb13u3 installed, newest trixie/main 3.5.9-1~deb13u1 still affected). This waiver is removed once Debian publishes a fixed openssl, and the base digest is refreshed at that point.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-124709",
-    "scope": "package:openssl-provider-legacy",
-    "impact": "CVE-2026-124709 is a memory leak in openssl's QUIC stream handling. The legacy provider is loaded only when a caller explicitly requests it through an openssl configuration, which nothing in this repository does, and the image never speaks QUIC. No Debian 13 package carries a fix yet (3.5.7-1~deb13u3 installed, newest trixie/main 3.5.9-1~deb13u1 still affected). This waiver is removed once Debian publishes a fixed openssl, and the base digest is refreshed at that point.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-107494",
-    "scope": "package:libssl3t64",
-    "impact": "CVE-2026-107494 is a QUIC denial of service: the QUIC stack queues a RETIRE_CONNECTION_ID frame for every retransmitted NEW_CONNECTION_ID frame without an upper bound, so a remote malicious QUIC peer can exhaust memory. In this image the only consumer of libssl3t64 is Python's TLS client stack for outbound HTTPS; neither the control plane nor the worker terminates or opens QUIC connections, so the trigger path is unreachable here. Debian 13 has no fixed package yet: the pinned base digest ships 3.5.7-1~deb13u3 and Trivy reports no fixed version for trixie. This waiver is removed once Debian publishes a fixed openssl, and the base digest is refreshed at that point.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-107494",
-    "scope": "package:openssl",
-    "impact": "CVE-2026-107494 is a QUIC denial of service triggered by unbounded RETIRE_CONNECTION_ID frame queueing on retransmitted NEW_CONNECTION_ID frames. The openssl CLI is installed by the base image but nothing in this repository invokes it, and the image never speaks QUIC, so the CLI cannot be driven into the vulnerable code path. Debian 13 has no fixed package yet (3.5.7-1~deb13u3 installed; Trivy reports no fixed version for trixie). This waiver is removed once Debian publishes a fixed openssl, and the base digest is refreshed at that point.",
-    "owner": "platform-security",
-    "expires_at": "2027-02-15"
-  },
-  {
-    "id": "CVE-2026-107494",
-    "scope": "package:openssl-provider-legacy",
-    "impact": "CVE-2026-107494 is a QUIC denial of service triggered by unbounded RETIRE_CONNECTION_ID frame queueing on retransmitted NEW_CONNECTION_ID frames. The legacy provider is loaded only when a caller explicitly requests it through an openssl configuration, which nothing in this repository does, and the image never speaks QUIC. Debian 13 has no fixed package yet (3.5.7-1~deb13u3 installed; Trivy reports no fixed version for trixie). This waiver is removed once Debian publishes a fixed openssl, and the base digest is refreshed at that point.",
     "owner": "platform-security",
     "expires_at": "2027-02-15"
   },
