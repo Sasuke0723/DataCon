@@ -8,15 +8,15 @@ build-backend = "uv_build"
 
 [project]
 name = "datacon"
-version = "0.1.0"
+version = "0.2.0"
 description = "DataCon CVE reproduction control plane"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
-    "langgraph==1.2.22",
-    "langgraph-checkpoint-postgres==3.2.1",
-    "psycopg[binary]>=3.2,<4",
+    "langgraph==1.2.24",
+    "langgraph-checkpoint-postgres==3.3.0",
+    "psycopg[binary]>=3.3.10,<4",
     "tree-sitter==0.26.1",
     "tree-sitter-c==0.24.2",
 ]
@@ -30,7 +30,7 @@ datacon = "datacon.cli:main"
 dev = [
     "pytest>=8,<10",
     "pyyaml>=6.0.4,<7",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "mypy==2.4.1",
 ]
 
