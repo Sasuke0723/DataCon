@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # DataCon Control Plane Image (REQ-05, REQ-10, TC-10)
 # Base image pinned by the multi-arch index digest observed from the registry at
-# build time (2026-11-18, python 3.12.16-slim-trixie):
+# build time (2026-12-19, python 3.12.16-slim-trixie, Debian 13.8):
 #   docker buildx imagetools inspect python:3.12-slim-trixie \
 #       --format '{{json .Manifest.Digest}}'
 # or, after a pull:
@@ -10,7 +10,7 @@
 # Both stages must use the same digest; tests/contract/test_release_workflow.py
 # asserts it and PR CI builds the image so a stale or missing digest fails the
 # build.
-FROM python:3.12-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS builder
+FROM python:3.12-slim-trixie@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS builder
 
 # The builder venv lives at /app/.venv, exactly where the runtime stage copies
 # it. uv writes absolute shebangs into console scripts, so building in /build
@@ -25,7 +25,7 @@ RUN python -m pip install --no-cache-dir --disable-pip-version-check \
     && uv sync --frozen --no-dev --no-editable \
     && uv build --wheel --out-dir /dist
 
-FROM python:3.12-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM python:3.12-slim-trixie@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -46,16 +46,9 @@ WORKDIR /app
 # pinned silkeh/clang sandbox container (src/datacon/tools/sandbox.py), never
 # on the host side of this image, and it dragged in 71 linux-libc-dev findings.
 # `git` stays: the worker clones operator-provided local bare repositories.
-#
-# `zlib1g` and `libzstd1` are requested explicitly because the pinned base
-# digest predates their trixie-security updates (`zlib1g`
-# 1:1.3.dfsg+really1.3.1-1+deb13u1 for CVE-2026-85091 / gz_vacate heap overflow,
-# and `libzstd1` 1.5.7+dfsg-1+deb13u1 for CVE-2026-124851). Both are already
-# installed, so this only upgrades them to the fixed copies from
-# trixie-security instead of waiving either vulnerability.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates docker-cli git zlib1g libzstd1 \
+        ca-certificates docker-cli git \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /app/.venv /app/.venv
